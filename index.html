@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Abdul Moiz Pharmacy Master System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+Arabic:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3e3ef8;
+            --primary-gradient: linear-gradient(rgb(55, 147, 251), 35%, #1111ff);
+            --success: #10b981;
+            --danger: #ef4444;
+            --bg-gray: #f4f7fa;
+            --text-main: #333;
+            --border: #ddd;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', 'Tahoma', sans-serif; }
+        body { background: var(--bg-gray); color: var(--text-main); padding: 10px; overflow-x: hidden; }
+        .container { max-width: 1100px; margin: 0 auto; padding-bottom: 80px; }
+
+        /* Header */
+        .header { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            text-align: center; 
+            box-shadow: 0 0 15px rgba(62, 62, 248, 0.2);
+            border: 2px solid var(--primary);
+        }
+        .header h1 { 
+            font-size: 24px; 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            letter-spacing: 1px;
+            font-weight: 900;
+        }
+        .header .urdu { 
+            font-family: 'Noto Sans Arabic', sans-serif; 
+            font-size: 22px; 
+            margin-top: 5px; 
+            color: #555;
+        }
+
+        /* Tabs */
+        .tabs { display: flex; gap: 10px; margin-bottom: 20px; }
+        .tab-btn { 
+            flex: 1; 
+            padding: 15px; 
+            border: none; 
+            border-radius: 30px; 
+            font-weight: 800; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            transition: 0.3s; 
+            background: white; 
+            color: var(--primary); 
+            border: 2px solid var(--primary);
+            font-size: 12px;
+        }
+        .tab-btn.active { 
+            background: var(--primary-gradient); 
+            color: white; 
+            border: none;
+            box-shadow: 0 5px 15px rgba(17, 17, 255, 0.3);
+        }
+
+        .section { display: none; animation: fadeIn 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Cards */
+        .card { 
+            background: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+            margin-bottom: 20px; 
+            border: 1px solid #eee; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05); 
+        }
+        .card-title { 
+            font-size: 18px; 
+            font-weight: 800; 
+            color: var(--primary); 
+            margin-bottom: 15px; 
+            text-transform: uppercase; 
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+
+        .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 12px; font-weight: 700; color: #666; margin-bottom: 6px; text-transform: uppercase; }
+        .form-control { 
+            width: 100%; 
+            padding: 12px; 
+            border: 2px solid #eee; 
+            border-radius: 10px; 
+            font-size: 15px; 
+            font-weight: 600; 
+            text-transform: uppercase;
+        }
+
+        .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn { 
+            padding: 12px 25px; 
+            border: none; 
+            border-radius: 10px; 
+            font-weight: 800; 
+            font-size: 14px; 
+            cursor: pointer; 
+            text-transform: uppercase; 
+            transition: 0.3s; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 8px;
+            color: white;
+        }
+        .btn-primary { background: var(--primary-gradient); }
+        .btn-success { background: linear-gradient(#10b981, #059669); }
+        .btn-danger { background: linear-gradient(#ef4444, #b91c1c); }
+        .btn-secondary { background: #43576b; }
+
+        /* Tables */
+        .table-wrapper { 
+            background: white; 
+            border-radius: 15px; 
+            border: 1px solid #eee; 
+            overflow-x: auto; 
+        }
+        table { width: 100%; border-collapse: collapse; min-width: 800px; }
+        th { 
+            background: var(--primary-gradient); 
+            padding: 15px; 
+            font-size: 12px; 
+            font-weight: 800; 
+            text-transform: uppercase; 
+            color: white; 
+            text-align: left; 
+        }
+        td { padding: 15px; border-bottom: 1px solid #f5f5f5; font-size: 14px; font-weight: 600; }
+        tr:nth-child(even) { background-color: #f9f9ff; }
+
+        .item-name { font-weight: 800; color: var(--primary); text-transform: uppercase; }
+
+        .qty-input, .net-input, .tp-edit-input { 
+            width: 90px; 
+            padding: 8px; 
+            border: 2px solid #eee; 
+            border-radius: 8px; 
+            font-weight: 800; 
+            text-align: center; 
+            color: var(--primary);
+            outline: none;
+        }
+        .qty-input:focus, .net-input:focus, .tp-edit-input:focus { border-color: var(--primary); }
+
+        .net-input { 
+            width: 120px; 
+            text-align: right; 
+            background: #f0fdf4; 
+            border-color: #dcfce7; 
+            color: #166534; 
+        }
+        .tp-edit-input { width: 100px; text-align: left; }
+
+        .badge { padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 800; text-transform: uppercase; }
+        .badge-success { background: #dcfce7; color: #166534; }
+        .badge-danger { background: #fee2e2; color: #991b1b; }
+        .badge-off { background: #dcfce7; color: #166534; }
+        .badge-chg { background: #fee2e2; color: #991b1b; }
+        .badge-bonus { background: #e0e7ff; color: #3730a3; }
+
+        /* Admin Only Elements */
+        .admin-only { color: #3b82f6; font-weight: 800; }
+
+        /* Footer */
+        .footer { 
+            margin-top: 20px; 
+            background: #1e293b; 
+            color: white; 
+            padding: 20px; 
+            border-radius: 15px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            flex-wrap: wrap; 
+            gap: 15px;
+        }
+        .total-box { display: flex; flex-direction: column; }
+        .total-label { font-size: 12px; font-weight: 700; opacity: 0.7; text-transform: uppercase; margin-bottom: 5px; }
+        .total-value { font-size: 32px; font-weight: 900; color: #10b981; }
+        .profit-value { font-size: 24px; font-weight: 900; color: #3b82f6; }
+
+        /* Search */
+        .search-box { margin-bottom: 20px; }
+        .search-input { 
+            width: 100%; 
+            padding: 15px 20px; 
+            border-radius: 30px; 
+            border: 2px solid var(--primary); 
+            font-weight: 700; 
+            font-size: 16px;
+            outline: none;
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            z-index: 9999;
+            background: #1e293b;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            border: 1px solid #444;
+        }
+
+        .not-found {
+            padding: 20px;
+            text-align: center;
+            font-weight: 800;
+            color: var(--danger);
+            background: white;
+            border-radius: 15px;
+            margin-top: 10px;
+        }
+
+        @media print {
+            .tabs, .card, .btn-group, .action-cell, .search-box, .admin-col, .mode-toggle, .no-print { display: none !important; }
+            body { padding: 0; background: white; }
+            .header { border: 2px solid black; box-shadow: none; }
+            .table-wrapper { border: none; box-shadow: none; }
+            th { background: #333 !important; color: white !important; -webkit-print-color-adjust: exact; }
+            .net-input { border: none; background: transparent; }
+            .container { max-width: 100%; padding-bottom: 0; }
+            td, th { border: 1px solid #ddd; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="header">
+        <h1>Abdul Moiz Pharmacy Master System</h1>
+        <div class="urdu">انوینٹری اور آفر لسٹ</div>
+    </header>
+
+    <div class="tabs" id="adminTabs">
+        <button class="tab-btn active" onclick="showSection('purchase')">🛒 Purchase</button>
+        <button class="tab-btn" onclick="showSection('inventory')">📦 Inventory</button>
+        <button class="tab-btn" onclick="showSection('offer')">💰 Offer List</button>
+    </div>
+
+    <!-- PURCHASE SECTION -->
+    <div id="purchase" class="section active">
+        <div class="card">
+            <h3 class="card-title">New Purchase Entry</h3>
+            <div class="input-grid">
+                <div class="form-group">
+                    <label>Medicine Name</label>
+                    <input type="text" id="pName" class="form-control" placeholder="ENTER NAME" list="medList">
+                    <datalist id="medList"></datalist>
+                </div>
+                <div class="form-group">
+                    <label>Trade Price (TP)</label>
+                    <input type="number" id="pTP" class="form-control" placeholder="0.00" step="0.01">
+                </div>
+                <div class="form-group">
+                    <label>Purchase Disc/Chg %</label>
+                    <input type="number" id="pDisc" class="form-control" placeholder="0">
+                    <small style="font-size:10px; color:#666;">(Use - for Charge, e.g. -5)</small>
+                </div>
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input type="number" id="pQty" class="form-control" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Bonus (e.g. 10+2)</label>
+                    <input type="text" id="pBonus" class="form-control" placeholder="10+2">
+                </div>
+            </div>
+            <div class="btn-group">
+                <button onclick="addPurchase()" class="btn btn-primary">Save Purchase</button>
+                <button onclick="clearPurchaseForm()" class="btn btn-secondary">Clear Form</button>
+            </div>
+        </div>
+
+        <!-- Backup & Restore Card -->
+        <div class="card">
+            <h3 class="card-title">System Backup & Restore</h3>
+            <div class="btn-group">
+                <button onclick="exportData()" class="btn btn-success">💾 Export Backup</button>
+                <button onclick="document.getElementById('importFile').click()" class="btn btn-primary">📂 Import Backup</button>
+                <input type="file" id="importFile" style="display:none" onchange="importData(event)" accept=".json">
+            </div>
+            <p style="font-size:11px; color:#666; margin-top:10px;">* Backup file ko save rakhein taaki data kabhi zaya na ho.</p>
+        </div>
+    </div>
+
+    <!-- INVENTORY SECTION -->
+    <div id="inventory" class="section">
+        <div class="search-box">
+            <input type="text" class="search-input" placeholder="SEARCH INVENTORY..." oninput="renderInventory(this.value)">
+        </div>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Medicine Name</th>
+                        <th class="admin-col">Avg Cost (Net)</th>
+                        <th>TP (Edit)</th>
+                        <th>P. Disc/Chg</th>
+                        <th>Stock Qty</th>
+                        <th class="admin-col">Total Value</th>
+                        <th>Status</th>
+                        <th class="no-print">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="inventoryList"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- OFFER SECTION -->
+    <div id="offer" class="section">
+        <div class="card" id="offerFormCard">
+            <h3 class="card-title">Create Customer Offer</h3>
+            <div class="input-grid">
+                <div class="form-group">
+                    <label>Select Medicine</label>
+                    <select id="offerMedSelect" class="form-control" onchange="loadMedDetails()"></select>
+                </div>
+                <div class="form-group">
+                    <label>Offer Disc/Chg %</label>
+                    <input type="number" id="offerDisc" class="form-control" placeholder="0">
+                </div>
+                <div class="form-group">
+                    <label>Sale Qty</label>
+                    <input type="number" id="offerQty" class="form-control" value="1">
+                </div>
+            </div>
+            <div class="btn-group">
+                <button onclick="addToOfferList()" class="btn btn-success">Add to List</button>
+                <button onclick="window.print()" class="btn btn-secondary">Generate PDF/Print</button>
+                <button onclick="clearOfferList()" class="btn btn-danger">Clear All</button>
+            </div>
+        </div>
+
+        <!-- Offer List Search Box -->
+        <div class="search-box no-print">
+            <input type="text" id="offerSearch" class="search-input" placeholder="SEARCH IN OFFER LIST..." oninput="renderOfferTable(this.value)">
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width:35%">Item Description</th>
+                        <th style="width:15%">Qty</th>
+                        <th style="width:20%">Offer</th>
+                        <th style="width:15%">TP</th>
+                        <th style="width:15%; text-align:right;">Net Amount</th>
+                        <th style="width:10%; text-align:right;" class="admin-col">Avg Cost</th>
+                        <th style="width:10%; text-align:right;" class="admin-col">Profit</th>
+                        <th class="no-print admin-col">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="offerTableBody"></tbody>
+            </table>
+            <div id="offerNotFound" class="not-found" style="display:none;">ITEM NOT FOUND IN LIST</div>
+        </div>
+
+        <div class="footer">
+            <div class="total-box">
+                <span class="total-label">Grand Total Amount</span>
+                <span class="total-value" id="grandTotal">0.00</span>
+            </div>
+            <div class="total-box admin-col" id="adminProfitBox">
+                <span class="total-label">Total Profit</span>
+                <span class="profit-value" id="totalProfit">0.00</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mode-toggle no-print" onclick="toggleMode()">
+    <span id="modeIcon">👤</span>
+    <span id="modeText">Switch to Customer View</span>
+</div>
+
+<script>
+    const STORAGE_KEY = 'pharma_secure_v2';
+    const ADMIN_PASS = 'moiz125';
+    let inventory = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let offerList = [];
+    let isAdminMode = true;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        updateMedDatalist();
+        updateOfferMedSelect();
+        renderInventory();
+        renderOfferTable();
+    });
+
+    function toggleMode() {
+        if (!isAdminMode) {
+            // Switching to Admin Mode - Ask for Password
+            const pass = prompt("Enter Admin Password:");
+            if (pass !== ADMIN_PASS) {
+                alert("Incorrect Password!");
+                return;
+            }
+        }
+
+        isAdminMode = !isAdminMode;
+        const modeText = document.getElementById('modeText');
+        const modeIcon = document.getElementById('modeIcon');
+        const adminTabs = document.getElementById('adminTabs');
+        const offerFormCard = document.getElementById('offerFormCard');
+
+        if (isAdminMode) {
+            modeText.textContent = "Switch to Customer View";
+            modeIcon.textContent = "👤";
+            adminTabs.style.display = "flex";
+            offerFormCard.style.display = "block";
+            document.querySelectorAll('.admin-col').forEach(el => el.style.display = "");
+        } else {
+            modeText.textContent = "Switch to Admin View";
+            modeIcon.textContent = "🔐";
+            adminTabs.style.display = "none";
+            offerFormCard.style.display = "none";
+            showSection('offer'); 
+            document.querySelectorAll('.admin-col').forEach(el => el.style.display = "none");
+        }
+        renderInventory();
+        renderOfferTable();
+    }
+
+    function showSection(id) {
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+
+        const activeBtn = Array.from(document.querySelectorAll('.tab-btn')).find(b => b.textContent.toLowerCase().includes(id));
+        if(activeBtn) activeBtn.classList.add('active');
+
+        if(id === 'inventory') renderInventory();
+        if(id === 'offer') updateOfferMedSelect();
+    }
+
+    // --- PURCHASE LOGIC ---
+    function addPurchase() {
+        const name = document.getElementById('pName').value.trim().toUpperCase();
+        const tp = parseFloat(document.getElementById('pTP').value) || 0;
+        const disc = parseFloat(document.getElementById('pDisc').value) || 0;
+        const qty = parseInt(document.getElementById('pQty').value) || 0;
+        const bonus = document.getElementById('pBonus').value.trim();
+
+        if (!name || tp <= 0 || qty <= 0) return alert('Please enter Name, TP and Quantity');
+
+        let netCostPerUnit = tp - (tp * (disc / 100));
+        let totalItemsReceived = qty;
+        if (bonus && bonus.includes('+')) {
+            const [buy, free] = bonus.split('+').map(Number);
+            if (buy > 0 && free > 0) totalItemsReceived = qty + (Math.floor(qty / buy) * free);
+        }
+
+        const totalPurchaseCost = netCostPerUnit * qty;
+        const actualCostPerUnit = totalPurchaseCost / totalItemsReceived;
+
+        let item = inventory.find(i => i.name === name);
+        if (item) {
+            const oldTotalCost = item.avgCost * item.qty;
+            const newTotalQty = item.qty + totalItemsReceived;
+            item.avgCost = (oldTotalCost + totalPurchaseCost) / newTotalQty;
+            item.qty = newTotalQty;
+            item.lastTP = tp;
+            item.disc = disc;
+            item.bonus = bonus;
+        } else {
+            inventory.push({ name, lastTP: tp, avgCost: actualCostPerUnit, qty: totalItemsReceived, bonus, disc });
+        }
+
+        saveInventory();
+        clearPurchaseForm();
+        updateMedDatalist();
+        alert('Stock Updated!');
+    }
+
+    function clearPurchaseForm() {
+        ['pName', 'pTP', 'pDisc', 'pQty', 'pBonus'].forEach(id => document.getElementById(id).value = '');
+        document.getElementById('pName').focus();
+    }
+
+    // --- INVENTORY LOGIC ---
+    function renderInventory(filter = '') {
+        const tbody = document.getElementById('inventoryList');
+        tbody.innerHTML = '';
+        const filtered = inventory.filter(i => i.name.includes(filter.toUpperCase()));
+
+        filtered.forEach(item => {
+            const row = document.createElement('tr');
+            const discVal = item.disc || 0;
+            const discDisplay = discVal < 0 ? `<span style="color:red;">${Math.abs(discVal)}% CHG</span>` : `${discVal}% OFF`;
+
+            row.innerHTML = `
+                <td class="item-name">${item.name}</td>
+                <td class="admin-col" style="display:${isAdminMode ? '' : 'none'}; color:#3b82f6;">${item.avgCost.toFixed(2)}</td>
+                <td>
+                    <input type="number" class="tp-edit-input" value="${item.lastTP.toFixed(2)}" 
+                           oninput="updateItemTP('${item.name}', this.value)" ${!isAdminMode ? 'disabled' : ''}>
+                </td>
+                <td>${discDisplay}</td>
+                <td>${item.qty}</td>
+                <td class="admin-col" style="display:${isAdminMode ? '' : 'none'};">${(item.avgCost * item.qty).toFixed(2)}</td>
+                <td><span class="badge ${item.qty > 0 ? 'badge-success' : 'badge-danger'}">${item.qty > 0 ? 'In Stock' : 'Out of Stock'}</span></td>
+                <td class="no-print"><button onclick="deleteFromInventory('${item.name}')" class="btn-danger" style="padding:5px 10px; border-radius:8px; border:none; cursor:pointer;">🗑️</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+    }
+
+    function updateItemTP(name, newVal) {
+        const item = inventory.find(i => i.name === name);
+        if (item) {
+            item.lastTP = parseFloat(newVal) || 0;
+            saveInventory();
+        }
+    }
+
+    function deleteFromInventory(name) {
+        if(confirm(`Delete ${name} permanently?`)) {
+            inventory = inventory.filter(i => i.name !== name);
+            saveInventory();
+            renderInventory();
+            updateMedDatalist();
+        }
+    }
+
+    // --- OFFER LOGIC ---
+    function updateOfferMedSelect() {
+        const select = document.getElementById('offerMedSelect');
+        select.innerHTML = '<option value="">-- Select Medicine --</option>';
+        inventory.forEach(item => {
+            const opt = document.createElement('option');
+            opt.value = item.name;
+            opt.textContent = `${item.name} (Stock: ${item.qty})`;
+            select.appendChild(opt);
+        });
+    }
+
+    function loadMedDetails() {
+        const name = document.getElementById('offerMedSelect').value;
+        const item = inventory.find(i => i.name === name);
+        if (item) document.getElementById('offerDisc').value = 0;
+    }
+
+    function addToOfferList() {
+        const name = document.getElementById('offerMedSelect').value;
+        const offerDisc = parseFloat(document.getElementById('offerDisc').value) || 0;
+        const qty = parseInt(document.getElementById('offerQty').value) || 0;
+
+        if (!name) return alert('Select a medicine');
+        const invItem = inventory.find(i => i.name === name);
+
+        if (invItem.qty < qty) return alert('Not enough stock!');
+
+        const purchaseDisc = invItem.disc || 0;
+        if (purchaseDisc < 0 && offerDisc > 0) {
+            const chargeAmt = Math.abs(purchaseDisc);
+            const confirmMsg = `WARNING: Is item par pehle se ${chargeAmt}% CHARGE laga hua hai.\n\nKya aap phir bhi is par ${offerDisc}% DISCOUNT dena chahte hain?\n\nYes: Add to List | No: Cancel`;
+            if (!confirm(confirmMsg)) return;
+        }
+
+        invItem.qty -= qty;
+        saveInventory();
+
+        offerList.push({
+            id: Date.now(),
+            name: invItem.name,
+            tp: invItem.lastTP,
+            avgCost: invItem.avgCost,
+            disc: offerDisc,
+            bonus: invItem.bonus,
+            qty: qty,
+            manualNet: null
+        });
+
+        renderOfferTable();
+        updateOfferMedSelect();
+    }
+
+    function calculateNet(item) {
+        if (item.manualNet !== null) return item.manualNet;
+        let base = item.qty * item.tp;
+
+        if (item.disc !== 0) {
+            const adj = base * (Math.abs(item.disc) / 100);
+            base = item.disc > 0 ? base - adj : base + adj;
+        }
+
+        if (item.bonus && item.bonus.includes('+')) {
+            const [buy, free] = item.bonus.split('+').map(Number);
+            if (buy > 0 && free > 0) {
+                const totalPack = buy + free;
+                const freeUnits = Math.floor(item.qty / totalPack) * free;
+                base -= (freeUnits * item.tp);
+            }
+        }
+        return Math.max(0, base);
+    }
+
+    function renderOfferTable(filter = '') {
+        const tbody = document.getElementById('offerTableBody');
+        const notFound = document.getElementById('offerNotFound');
+        tbody.innerHTML = '';
+
+        const filtered = offerList.filter(i => i.name.includes(filter.toUpperCase()));
+
+        if (filtered.length === 0 && filter !== '') {
+            notFound.style.display = 'block';
+        } else {
+            notFound.style.display = 'none';
+        }
+
+        filtered.forEach(item => {
+            const netSale = calculateNet(item);
+            const totalCost = item.avgCost * item.qty;
+            const profit = netSale - totalCost;
+
+            const row = document.createElement('tr');
+            let badges = '';
+            if (item.disc > 0) badges += `<span class="badge badge-off">${item.disc}% OFF</span> `;
+            else if (item.disc < 0) badges += `<span class="badge badge-chg">${Math.abs(item.disc)}% CHG</span> `;
+            if (item.bonus) badges += `<span class="badge badge-bonus">${item.bonus}</span>`;
+
+            row.innerHTML = `
+                <td class="item-name">${item.name}</td>
+                <td><input type="number" class="qty-input" value="${item.qty}" oninput="updateOfferQty(${item.id}, this.value)"></td>
+                <td>${badges || '---'}</td>
+                <td>${item.tp.toFixed(2)}</td>
+                <td style="text-align:right;">
+                    <input type="number" class="net-input" 
+                           value="${item.manualNet !== null ? item.manualNet : netSale.toFixed(2)}" 
+                           oninput="updateManualNet(${item.id}, this.value)"
+                           ${!isAdminMode ? 'disabled' : ''}>
+                </td>
+                <td class="admin-col" style="display:${isAdminMode ? '' : 'none'}; text-align:right;">${totalCost.toFixed(2)}</td>
+                <td class="admin-col" style="display:${isAdminMode ? '' : 'none'}; text-align:right; color:${profit >= 0 ? '#10b981' : '#ef4444'}; font-weight:800;">${profit.toFixed(2)}</td>
+                <td class="no-print admin-col" style="display:${isAdminMode ? '' : 'none'};"><button onclick="removeFromOffer(${item.id})" class="btn-danger" style="padding:5px 10px; border-radius:8px; border:none; cursor:pointer;">✕</button></td>
+            `;
+            tbody.appendChild(row);
+        });
+        updateGrandTotal();
+    }
+
+    function updateOfferQty(id, val) {
+        const item = offerList.find(i => i.id === id);
+        if (item) {
+            const oldQty = item.qty;
+            const newQty = Math.max(0, parseInt(val) || 0);
+            const invItem = inventory.find(i => i.name === item.name);
+
+            if(invItem) {
+                invItem.qty += oldQty;
+                if (invItem.qty < newQty) {
+                    const maxPossible = invItem.qty;
+                    invItem.qty = 0;
+                    item.qty = maxPossible;
+                } else {
+                    invItem.qty -= newQty;
+                    item.qty = newQty;
+                }
+                saveInventory();
+            } else {
+                item.qty = newQty;
+            }
+            item.manualNet = null; 
+            renderOfferTable(document.getElementById('offerSearch').value); 
+            updateOfferMedSelect();
+        }
+    }
+
+    function removeFromOffer(id) {
+        const item = offerList.find(i => i.id === id);
+        if (item) {
+            const invItem = inventory.find(i => i.name === item.name);
+            if (invItem) {
+                invItem.qty += item.qty;
+                saveInventory();
+            }
+            offerList = offerList.filter(i => i.id !== id);
+            renderOfferTable(document.getElementById('offerSearch').value);
+            updateOfferMedSelect();
+        }
+    }
+
+    function updateManualNet(id, val) {
+        const item = offerList.find(i => i.id === id);
+        if (item) {
+            item.manualNet = val === '' ? null : parseFloat(val);
+            updateGrandTotal();
+        }
+    }
+
+    function updateGrandTotal() {
+        let totalSale = 0, totalProfit = 0;
+        offerList.forEach(item => {
+            const sale = calculateNet(item);
+            totalSale += sale;
+            totalProfit += (sale - (item.avgCost * item.qty));
+        });
+        document.getElementById('grandTotal').textContent = totalSale.toFixed(2);
+        document.getElementById('totalProfit').textContent = totalProfit.toFixed(2);
+        document.getElementById('totalProfit').style.color = totalProfit >= 0 ? '#3b82f6' : '#ef4444';
+    }
+
+    function clearOfferList() {
+        if(confirm('Clear list? Stock will be returned to inventory.')) {
+            offerList.forEach(item => {
+                const invItem = inventory.find(i => i.name === item.name);
+                if (invItem) invItem.qty += item.qty;
+            });
+            offerList = [];
+            saveInventory();
+            renderOfferTable();
+            updateOfferMedSelect();
+        }
+    }
+
+    function saveInventory() { 
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(inventory)); 
+        } catch (e) {
+            console.error('Storage full');
+        }
+    }
+
+    function updateMedDatalist() {
+        const dl = document.getElementById('medList');
+        dl.innerHTML = '';
+        inventory.forEach(i => {
+            const opt = document.createElement('option');
+            opt.value = i.name;
+            dl.appendChild(opt);
+        });
+    }
+
+    // --- BACKUP & RESTORE ---
+    function exportData() {
+        const data = JSON.stringify(inventory);
+        const blob = new Blob([data], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `Abdul_Moiz_Pharma_Backup_${new Date().toLocaleDateString()}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function importData(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            try {
+                const imported = JSON.parse(e.target.result);
+                if (Array.isArray(imported)) {
+                    if (confirm("Kya aap waqai data restore karna chahte hain? Purana data khatam ho jayega.")) {
+                        inventory = imported;
+                        saveInventory();
+                        renderInventory();
+                        updateMedDatalist();
+                        updateOfferMedSelect();
+                        alert("Data successfully restored!");
+                    }
+                } else {
+                    alert("Invalid backup file!");
+                }
+            } catch (err) {
+                alert("Error reading file!");
+            }
+        };
+        reader.readAsText(file);
+    }
+</script>
+
+</body>
+</html
